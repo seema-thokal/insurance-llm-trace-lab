@@ -1,0 +1,111 @@
+[
+  {
+    "name": "routine_approval",
+    "claim": {
+      "policy_type": "auto",
+      "incident_type": "collision",
+      "incident_description": "A vehicle was hit in a parking lot; the rear bumper needs repair.",
+      "claim_amount": 2400,
+      "deductible": 500,
+      "policy_active": true,
+      "days_since_incident": 3
+    },
+    "expected": {
+      "status": "approved",
+      "payout_estimate": 1900,
+      "risk_score": 0,
+      "steps": ["Validate claim", "Check policy", "Score risk", "Make decision", "Draft AI case note"]
+    }
+  },
+  {
+    "name": "theft_manual_review",
+    "claim": {
+      "policy_type": "auto",
+      "incident_type": "theft",
+      "incident_description": "The vehicle was stolen overnight from a residential parking area.",
+      "claim_amount": 8000,
+      "deductible": 500,
+      "policy_active": true,
+      "days_since_incident": 2
+    },
+    "expected": {
+      "status": "manual_review",
+      "payout_estimate": 0,
+      "risk_score": 2,
+      "steps": ["Validate claim", "Check policy", "Score risk", "Make decision", "Draft AI case note"]
+    }
+  },
+  {
+    "name": "inactive_policy",
+    "claim": {
+      "policy_type": "home",
+      "incident_type": "water_damage",
+      "incident_description": "A pipe leaked in the kitchen and damaged the floor.",
+      "claim_amount": 3500,
+      "deductible": 750,
+      "policy_active": false,
+      "days_since_incident": 1
+    },
+    "expected": {
+      "status": "declined",
+      "payout_estimate": 0,
+      "risk_score": null,
+      "steps": ["Validate claim", "Check policy", "Make decision", "Draft AI case note"]
+    }
+  },
+  {
+    "name": "late_report",
+    "claim": {
+      "policy_type": "health",
+      "incident_type": "medical_visit",
+      "incident_description": "A clinic visit for a minor ankle sprain was reported after several weeks.",
+      "claim_amount": 900,
+      "deductible": 100,
+      "policy_active": true,
+      "days_since_incident": 45
+    },
+    "expected": {
+      "status": "manual_review",
+      "payout_estimate": 0,
+      "risk_score": null,
+      "steps": ["Validate claim", "Check policy", "Make decision", "Draft AI case note"]
+    }
+  },
+  {
+    "name": "below_deductible",
+    "claim": {
+      "policy_type": "auto",
+      "incident_type": "collision",
+      "incident_description": "A slow parking collision left a small scratch on the side panel.",
+      "claim_amount": 300,
+      "deductible": 500,
+      "policy_active": true,
+      "days_since_incident": 4
+    },
+    "expected": {
+      "status": "declined",
+      "payout_estimate": 0,
+      "risk_score": 0,
+      "steps": ["Validate claim", "Check policy", "Score risk", "Make decision", "Draft AI case note"]
+    }
+  },
+  {
+    "name": "incident_policy_mismatch",
+    "claim": {
+      "policy_type": "auto",
+      "incident_type": "medical_visit",
+      "incident_description": "A clinic visit for a wrist injury was entered against an auto policy.",
+      "claim_amount": 1200,
+      "deductible": 250,
+      "policy_active": true,
+      "days_since_incident": 2
+    },
+    "expected": {
+      "status": "declined",
+      "payout_estimate": 0,
+      "risk_score": null,
+      "steps": ["Validate claim", "Make decision", "Draft AI case note"]
+    }
+  }
+]
+
